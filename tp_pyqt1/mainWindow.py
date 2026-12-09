@@ -12,7 +12,6 @@ class MainWindow(QMainWindow) :
 
 		## creer la bare d'outils
 		toolBar = self.addToolBar("Tools")
-
 	
 		## creer un menu
 		menuFichier = menuBar.addMenu("Fichier")
@@ -34,6 +33,9 @@ class MainWindow(QMainWindow) :
 
 		## ajouter l'action open à toolBar
 		toolBar.addAction(actionOpen)
+
+		## connecter l'action au slot openFile
+		actionOpen.triggered.connect(self.openFile)
 
 		###################### Save action ################################
 		## icon
@@ -94,8 +96,15 @@ class MainWindow(QMainWindow) :
 		## status bar
 		self.statusBar().showMessage("Application ready ")
 
-
+	def openFile(self) :
+		print ("actionOpen has been triggered !")
 	
+	def saveFile(self) :
+		print ("actionSave has been triggered !")
+	
+	def QuitFile(self) :
+		print ("actionQuit has been triggered !")
+
 
 
 def main(args) :
