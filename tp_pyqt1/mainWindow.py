@@ -1,5 +1,5 @@
 import sys
-from PyQt5.QtWidgets import QMainWindow, QApplication, QAction, QTextEdit
+from PyQt5.QtWidgets import QMainWindow, QApplication, QAction, QTextEdit, QFileDialog
 from PyQt5.QtGui import QIcon 
 
 
@@ -14,7 +14,7 @@ class MainWindow(QMainWindow) :
 		toolBar = self.addToolBar("Tools")
 	
 		## creer un menu
-		menuFichier = menuBar.addMenu("Fichier")
+		menuFichier = menuBar.addMenu("File")
 
 		## creer des actions ::
 
@@ -53,6 +53,9 @@ class MainWindow(QMainWindow) :
 		## ajouter l'action open à toolBar
 		toolBar.addAction(actionSave)
 
+		## connecter l'action au slot openFile
+		actionSave.triggered.connect(self.saveFile)
+
 		###################### Copy action ################################
 		## icon
 		actionCopy = QAction(QIcon("copy.png"),"Copy", self)
@@ -86,6 +89,10 @@ class MainWindow(QMainWindow) :
 		## ajouter l'action open à toolBar
 		toolBar.addAction(actionQuit)
 
+		## connecter l'action au slot openFile
+		actionQuit.triggered.connect(self.QuitFile)
+		######################################################################
+
 
 		## text edit
 		textEdit = QTextEdit()
@@ -96,11 +103,31 @@ class MainWindow(QMainWindow) :
 		## status bar
 		self.statusBar().showMessage("Application ready ")
 
+###################################################################### open
 	def openFile(self) :
 		print ("actionOpen has been triggered !")
-	
+		
+		### instance dialog
+		### dialog = QFileDialog(self)
+
+		### display dialog
+		(filename, selected_filter) = QFileDialog.getOpenFileName(self,"select a file","","Tous les fichiers (*)")
+
+		if filename :
+			print ("filename : ", filename)
+		else :
+			print ("Open operation cancelled.")
+
+############################################################ save
 	def saveFile(self) :
 		print ("actionSave has been triggered !")
+
+		filename, selected_filter = QFileDialog.getSaveFileName(self,"Save File","","All Files (*)")
+
+		if filename:
+			print("Selected file:", filename)
+		else:
+			print("Save operation cancelled.")
 	
 	def QuitFile(self) :
 		print ("actionQuit has been triggered !")
