@@ -1,7 +1,7 @@
 import sys
 from PyQt5.QtWidgets import QMainWindow, QApplication, QAction, QTextEdit, QFileDialog
 from PyQt5.QtGui import QIcon 
-
+from PyQt5.QtCore import QFile, QTextStream, QIODevice
 
 class MainWindow(QMainWindow) :
 	def __init__(self) :
@@ -95,9 +95,9 @@ class MainWindow(QMainWindow) :
 
 
 		## text edit
-		textEdit = QTextEdit()
+		self.textEdit = QTextEdit()
 		## centrer le widget
-		self.setCentralWidget(textEdit)
+		self.setCentralWidget(self.textEdit)
 
 
 		## status bar
@@ -115,8 +115,22 @@ class MainWindow(QMainWindow) :
 
 		if filename :
 			print ("filename : ", filename)
+
+			# Read the file content
+			file = QFile(filename)
+			file.open(QIODevice.ReadOnly)
+			stream = QTextStream(file)
+
+			# dispaly the content
+			content = stream.readAll()
+			self.textEdit.setHtml(content)
+
+			# closing the file
+			file.close()
 		else :
 			print ("Open operation cancelled.")
+
+		
 
 ############################################################ save
 	def saveFile(self) :
@@ -126,6 +140,22 @@ class MainWindow(QMainWindow) :
 
 		if filename:
 			print("Selected file:", filename)
+
+			# open file
+			file = QFile(filename)
+			file.open(QIODevice.WriteOnly)
+
+			# stream
+			stream = QTextStream(file)
+
+			# get content
+			content = self.textEdit.toHtml()
+
+			# write the content into the file
+			stream << content
+
+			# close the file
+			file.close()
 		else:
 			print("Save operation cancelled.")
 	
