@@ -1,5 +1,5 @@
 import sys
-from PyQt5.QtWidgets import QMainWindow, QApplication, QAction, QTextEdit, QFileDialog
+from PyQt5.QtWidgets import QMainWindow, QApplication, QAction, QTextEdit, QFileDialog, QMessageBox
 from PyQt5.QtGui import QIcon 
 from PyQt5.QtCore import QFile, QTextStream, QIODevice
 
@@ -161,6 +161,22 @@ class MainWindow(QMainWindow) :
 	
 	def QuitFile(self) :
 		print ("actionQuit has been triggered !")
+
+		msg = QMessageBox(self)
+		msg.setWindowTitle("Quit Application")
+		msg.setText("Are you sure you want to quit?")
+		msg.setIcon(QMessageBox.Question)
+
+		msg.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
+
+		msg.setDefaultButton(QMessageBox.No)
+
+		result = msg.exec_()
+
+		if result == QMessageBox.Yes:
+			QApplication.quit()
+		else:
+			print("Quit operation cancelled.")
 
 
 
