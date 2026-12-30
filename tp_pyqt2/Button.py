@@ -13,8 +13,17 @@ class canvasButton(QWidget) :
         ## variable d'instance : bounding box de CE bouton (dimensions arbitraires)
         self.bbox = QRect(100, 100, 500, 4440) # x=10, y=10, largeur=100, hauteur=50
             
-        
-
+    def mouseMoveEvent(self, event) :
+        print("mouseMoveEvent : Mouse movement, position =", event.pos())
+        super().mouseMoveEvent(event)
+    
+    def mousePressEvent(self, event) :
+        print("mousePressEvent : Pressed position =", event.pos())
+        super().mousePressEvent(event)
+    
+    def mouseReleaseEvent(self, event) :
+        print("mouseReleaseEvent : Released position =", event.pos())
+        super().mouseReleaseEvent(event)
 
 def main(args) :
 
