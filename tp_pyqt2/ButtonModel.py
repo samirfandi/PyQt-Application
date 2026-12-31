@@ -1,0 +1,30 @@
+
+
+
+
+
+class ButtonModel :
+
+    idle = 1
+    hover = 2
+    pressIn = 3 
+    pressOut = 4
+
+    def __init__(self) :
+        self.state = ButtonModel.idle
+    
+    def enter(self) :
+        ## idle >> hover
+        self.state = ButtonModel.hover
+    
+    def pressIn(self) :
+        ## hover >> press
+        self.state = ButtonModel.pressIn
+    
+    def pressOut(self) :
+        ## pressIn >> pressOut
+        self.state = ButtonModel.pressOut
+    
+    def release(self) :
+        ## pressOut >> idle
+        self.state = ButtonModel.idle
