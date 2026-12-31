@@ -17,11 +17,11 @@ class ButtonModel :
         ## idle >> hover
         self.state = ButtonModel.hover
     
-    def pressIn(self) :
+    def mousePress(self) :
         ## hover >> press
         self.state = ButtonModel.pressIn
     
-    def pressOut(self) :
+    def mouseRelease(self) :
         ## pressIn >> pressOut
         self.state = ButtonModel.pressOut
     
