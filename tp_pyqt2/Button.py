@@ -2,6 +2,8 @@ import sys
 from PyQt5.QtWidgets import QApplication, QMainWindow, QWidget
 from PyQt5.QtCore import QRect, Qt
 from PyQt5.QtGui import QColor, QPainter, QPen, QBrush, QColor
+from ButtonModel import ButtonModel
+
 
 class canvasButton(QWidget) :
 
@@ -10,42 +12,87 @@ class canvasButton(QWidget) :
 
     cursorOver = False
 
+    hoverCol = QColor(100, 180, 255)
+    pressCol = QColor(255, 100, 100)
+
 
     def __init__(self) :
         super().__init__()
         ## variable d'instance : bounding box de CE bouton (dimensions arbitraires)
         self.bbox = QRect(0, 0, 200, 100) # x=10, y=10, largeur=100, hauteur=50
+        self.model = ButtonModel()
+        self.cursorOver = False
+        self.setMouseTracking(True)
             
     def mouseMoveEvent(self, event) :
-        print("mouseMoveEvent : Mouse movement, position =", event.pos())
+        ##print("mouseMoveEvent : Mouse movement, position =", event.pos())
         
-        
+       
         self.cursorOver = self.cursorOnEllipse(event.pos())
 
-        print("cursorOver = ", self.cursorOver)
+        ##print("cursorOver = ", self.cursorOver)
+
+        if self.cursorOver :
+            self.model.enter()
+        else :
+            self.model.release()
+
+        self.update()
+
+        ##print("Current state:", self.model.state)
 
         super().mouseMoveEvent(event)
 
     
     def mousePressEvent(self, event) :
-        print("mousePressEvent : Pressed position =", event.pos())
+        print("action : Pressed position =", event.pos())
         super().mousePressEvent(event)
         
         if self.cursorOnEllipse(event.pos()) :
-            print("curson is on Ellipse")
+            ##print("curson is on Ellipse")
+            self.model.mousePress()
         else :
-            print("cursor outside of the Ellipse")
+            ##sprint("cursor outside of the Ellipse")
+            self.model.mouseRelease()
+        
+        self.update()
 
     
     def mouseReleaseEvent(self, event) :
-        print("mouseReleaseEvent : Released position =", event.pos())
+        ##print("mouseReleaseEvent : Released position =", event.pos())
+        if not self.cursorOver :
+            self.model.release()
+
         super().mouseReleaseEvent(event)
+
+        self.update()
     
     def paintEvent(self, event) :
-        painter = QPainter(self)                 # pinceau sur CE widget
-        painter.setPen(QPen(Qt.black, 3))        # stylo : contour noir, épaisseur 3
-        painter.setBrush(canvasButton.defaultCol)  # brosse : remplissage
+
+        painter = QPainter(self) 
+        painter.setPen(QPen(Qt.black, 3))       
+
+
+        if self.model.state == ButtonModel.idle:
+            painter.setBrush(canvasButton.defaultCol)
+
+        elif self.model.state == ButtonModel.hover:
+            painter.setBrush(canvasButton.hoverCol)
+
+        elif self.model.state == ButtonModel.pressIn:
+            painter.setBrush(canvasButton.pressCol)
+
+        elif self.model.state == ButtonModel.pressOut:
+            painter.setBrush(canvasButton.hoverCol)
+        
+        
+          # brosse : remplissage
         painter.drawEllipse(self.bbox)  
+
+
+        painter.end()
+
+
         
 
     def cursorOnEllipse(self, point):
